@@ -1,0 +1,433 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF--8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;CBB.hr "Scroll Deeper" Project Report&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.jsdelivr.net/npm/chart.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Inter', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #f0f4f8;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.metric-card {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 0.75rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 1.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.metric-card:hover {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: translateY(-5px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -2px rgb(0 0 0 / 0.1);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.chart-container {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-width: 600px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-left: auto;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin-right: auto;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 350px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-height: 400px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@media (min-width: 768px) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>.chart-container {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>height: 400px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.kpi-value {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-weight: 900;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #003f5c;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.kpi-label {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #7a5195;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.section-title {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #003f5c;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.section-intro {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #374c80;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.flow-step {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.flow-arrow {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 2rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: #ffa600;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 0 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="text-gray-800"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="container mx-auto p-4 md:p-8"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;header class="text-center mb-12"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h1 class="text-4xl md:text-5xl font-black section-title mb-2"&gt;"Scroll Deeper" Project Performance&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-lg md:text-xl section-intro"&gt;A comprehensive analysis of CBB.hr's digital growth | March - September 2025&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="metric-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-5xl md:text-6xl kpi-value"&gt;9,800&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-lg kpi-label mt-2"&gt;Total Website Users&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="metric-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-5xl md:text-6xl kpi-value"&gt;1,000&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-lg kpi-label mt-2"&gt;Total HubSpot Contacts&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="metric-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-5xl md:text-6xl kpi-value"&gt;448&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-lg kpi-label mt-2"&gt;Meta Ad Leads&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section id="business-overview" class="mb-12"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2 class="text-3xl font-bold text-center mb-2 section-title"&gt;The Big Picture: Business &amp; Website Health&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-center max-w-3xl mx-auto mb-8 section-intro"&gt;The foundation of our digital presence starts with a strong portfolio of business listings and a growing website audience. This section provides a high-level overview of our core assets and user base.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="metric-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-xl font-bold text-center mb-4"&gt;Business Listing Status&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="chart-container h-80"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;canvas id="listingStatusChart"&gt;&lt;/canvas&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-center mt-4 text-sm section-intro"&gt;This chart illustrates the current state of our business listings, showing a healthy pipeline of active opportunities alongside successful sales.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="metric-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-xl font-bold text-center mb-4"&gt;Top Business Categories&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;div class="chart-container h-80"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;canvas id="businessCategoriesChart"&gt;&lt;/canvas&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;p class="text-center mt-4 text-sm section-intro"&gt;Small and Medium Enterprises dominate our portfolio, followed by a strong showing in the Food &amp; Beverage sector, indicating key market strengths.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section id="traffic-analysis" class="mb-12"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2 class="text-3xl font-bold text-center mb-2 section-title"&gt;Attracting Our Audience: Where Do They Come From?&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-center max-w-3xl mx-auto mb-8 section-intro"&gt;Understanding our traffic sources is key to optimizing our marketing strategy. We see a robust mix of channels driving users to our site, with a significant audience based in Croatia.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="metric-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-xl font-bold text-center mb-4"&gt;Website Traffic Sources by Session&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="chart-container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;canvas id="trafficSourcesChart"&gt;&lt;/canvas&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-center mt-4 text-sm section-intro"&gt;Direct traffic is our strongest channel, suggesting high brand recall. Organic and Paid Search also contribute significantly, validating our SEO and SEM efforts.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>&lt;div class="metric-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-xl font-bold text-center mb-4"&gt;Geographical User Distribution&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="chart-container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;canvas id="geoDistributionChart"&gt;&lt;/canvas&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-center mt-4 text-sm section-intro"&gt;While our primary audience is in Croatia, a notable presence in the United States and other European countries indicates potential for international growth.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section id="paid-ads" class="mb-12"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">             </span>&lt;h2 class="text-3xl font-bold text-center mb-2 section-title"&gt;Driving Growth with Paid Advertising&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">             </span>&lt;p class="text-center max-w-3xl mx-auto mb-8 section-intro"&gt;Our paid advertising campaigns on Google and Meta are crucial for generating high-intent traffic and leads. This section breaks down the performance and return on our ad spend.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="grid grid-cols-1 lg:grid-cols-2 gap-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="metric-card lg:col-span-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;h3 class="text-xl font-bold text-center mb-4"&gt;Google Ads Keyword Performance&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;div class="overflow-x-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;table class="w-full text-sm text-left"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;thead class="text-xs text-gray-700 uppercase bg-gray-50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;th scope="col" class="px-6 py-3"&gt;Keyword&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;th scope="col" class="px-6 py-3"&gt;Cost (€)&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;th scope="col" class="px-6 py-3"&gt;Clicks&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;th scope="col" class="px-6 py-3"&gt;CTR&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;tbody&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;tr class="bg-white border-b"&gt;&lt;td class="px-6 py-4"&gt;kupnja firme&lt;/td&gt;&lt;td class="px-6 py-4"&gt;€495.11&lt;/td&gt;&lt;td class="px-6 py-4"&gt;1,250&lt;/td&gt;&lt;td class="px-6 py-4"&gt;19.39%&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;tr class="bg-gray-50 border-b"&gt;&lt;td class="px-6 py-4"&gt;poslovno posredovanje&lt;/td&gt;&lt;td class="px-6 py-4"&gt;€124.54&lt;/td&gt;&lt;td class="px-6 py-4"&gt;191&lt;/td&gt;&lt;td class="px-6 py-4"&gt;14.51%&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;tr class="bg-white border-b"&gt;&lt;td class="px-6 py-4"&gt;kako prodati tvrtku&lt;/td&gt;&lt;td class="px-6 py-4"&gt;€44.06&lt;/td&gt;&lt;td class="px-6 py-4"&gt;73&lt;/td&gt;&lt;td class="px-6 py-4"&gt;12.74%&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;tr class="bg-gray-50 border-b"&gt;&lt;td class="px-6 py-4"&gt;kupnja d.o.o&lt;/td&gt;&lt;td class="px-6 py-4"&gt;€6.12&lt;/td&gt;&lt;td class="px-6 py-4"&gt;24&lt;/td&gt;&lt;td class="px-6 py-4"&gt;17.65%&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;tr class="bg-white"&gt;&lt;td class="px-6 py-4"&gt;kupnja obrta&lt;/td&gt;&lt;td class="px-6 py-4"&gt;€3.31&lt;/td&gt;&lt;td class="px-6 py-4"&gt;10&lt;/td&gt;&lt;td class="px-6 py-4"&gt;9.09%&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/tbody&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;p class="text-center mt-4 text-sm section-intro"&gt;The keyword "kupnja firme" is our top performer, driving the vast majority of clicks at an excellent Click-Through Rate, confirming strong market interest.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>&lt;div class="metric-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-xl font-bold text-center mb-4"&gt;Google Ads Device Performance&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;div class="chart-container h-80"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;canvas id="devicePerformanceChart"&gt;&lt;/canvas&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;p class="text-center mt-4 text-sm section-intro"&gt;Mobile is the dominant platform, accounting for nearly three-quarters of all clicks. This highlights the importance of a mobile-first website experience.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>&lt;div class="metric-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;h3 class="text-xl font-bold text-center mb-4"&gt;Google Ads Male Audience by Age&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;div class="chart-container h-80"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;canvas id="audienceDemographicsChart"&gt;&lt;/canvas&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;p class="text-center mt-4 text-sm section-intro"&gt;Our core audience on Google Ads is between 25 and 54 years old, providing a clear demographic target for our campaigns.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="metric-card lg:col-span-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;h3 class="text-xl font-bold text-center mb-4"&gt;Meta Ads Campaign Performance&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;div class="overflow-x-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;table class="w-full text-sm text-left"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;thead class="text-xs text-gray-700 uppercase bg-gray-50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;th scope="col" class="px-6 py-3"&gt;Campaign Name&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;th scope="col" class="px-6 py-3"&gt;Leads&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;th scope="col" class="px-6 py-3"&gt;Cost per Lead (€)&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;th scope="col" class="px-6 py-3"&gt;Amount Spent (€)&lt;/th&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/thead&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;tbody&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;tr class="bg-white border-b"&gt;&lt;td class="px-6 py-4"&gt;Colak Business Brokerage sale lead&lt;/td&gt;&lt;td class="px-6 py-4"&gt;246&lt;/td&gt;&lt;td class="px-6 py-4"&gt;€6.07&lt;/td&gt;&lt;td class="px-6 py-4"&gt;€1,492.42&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;tr class="bg-gray-50 border-b"&gt;&lt;td class="px-6 py-4"&gt;Colak Business Brokerage sale lead buyers&lt;/td&gt;&lt;td class="px-6 py-4"&gt;101&lt;/td&gt;&lt;td class="px-6 py-4"&gt;€5.41&lt;/td&gt;&lt;td class="px-6 py-4"&gt;€546.91&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;tr class="bg-white border-b"&gt;&lt;td class="px-6 py-4"&gt;Colak Business Brokerage sale lead – new sales&lt;/td&gt;&lt;td class="px-6 py-4"&gt;55&lt;/td&gt;&lt;td class="px-6 py-4"&gt;€9.07&lt;/td&gt;&lt;td class="px-6 py-4"&gt;€498.60&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;tr class="bg-gray-50"&gt;&lt;td class="px-6 py-4"&gt;lead gen camping&lt;/td&gt;&lt;td class="px-6 py-4"&gt;46&lt;/td&gt;&lt;td class="px-6 py-4"&gt;€9.35&lt;/td&gt;&lt;td class="px-6 py-4"&gt;€430.14&lt;/td&gt;&lt;/tr&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/tbody&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;p class="text-center mt-4 text-sm section-intro"&gt;Meta lead generation campaigns are highly effective, with the top two campaigns delivering 347 leads at an average cost of just €5.88 per lead.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section id="hubspot-leads" class="mb-12"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2 class="text-3xl font-bold text-center mb-2 section-title"&gt;Converting Visitors to Leads: The HubSpot Engine&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-center max-w-3xl mx-auto mb-8 section-intro"&gt;Our HubSpot CRM is where interest turns into action. We've successfully captured 1,000 contacts and identified a core group of highly engaged "Power Buyers" who are actively exploring multiple opportunities.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="metric-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>&lt;h3 class="text-xl font-bold text-center mb-6"&gt;Our Top "Power Buyers" by Inquiries&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="p-4 bg-gray-50 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-3xl font-black" style="color:#003f5c;"&gt;8&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="font-semibold"&gt;Mitch Brajdic&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;div class="p-4 bg-gray-50 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-3xl font-black" style="color:#374c80;"&gt;5&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="font-semibold"&gt;Milan Zicic&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;div class="p-4 bg-gray-50 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-3xl font-black" style="color:#7a5195;"&gt;4&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="font-semibold"&gt;Kresimir Jurcec&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;div class="p-4 bg-gray-50 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-3xl font-black" style="color:#bc5090;"&gt;4&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="font-semibold"&gt;Zvonimir Zubovic&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;div class="p-4 bg-gray-50 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-3xl font-black" style="color:#ef5675;"&gt;3&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="font-semibold"&gt;Tanja Hall&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>&lt;p class="text-center mt-6 text-sm section-intro"&gt;These individuals represent our most valuable leads, demonstrating serious intent by inquiring about multiple listings. Focusing sales efforts here is a key priority.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section id="community" class="mb-12"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2 class="text-3xl font-bold text-center mb-2 section-title"&gt;Building a Loyal Community&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-center max-w-3xl mx-auto mb-8 section-intro"&gt;Beyond direct leads, we are building a valuable, long-term asset: a dedicated community. Our high engagement rates across social media, newsletters, and live chat show a strong and loyal following.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="metric-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-4xl md:text-5xl kpi-value"&gt;40-60%&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-lg kpi-label mt-2"&gt;Newsletter Open Rate&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="metric-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-4xl md:text-5xl kpi-value"&gt;184&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-lg kpi-label mt-2"&gt;New IG Followers&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="metric-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-4xl md:text-5xl kpi-value"&gt;80&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-lg kpi-label mt-2"&gt;Direct Messages&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="metric-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-4xl md:text-5xl kpi-value"&gt;40&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-lg kpi-label mt-2"&gt;Live Chat Conversations&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;section id="next-steps"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2 class="text-3xl font-bold text-center mb-2 section-title"&gt;Key Takeaways &amp; The Path Forward&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-center max-w-3xl mx-auto mb-8 section-intro"&gt;Our integrated digital strategy is delivering strong, measurable results. The data points to clear next steps for optimizing our sales funnel and leveraging our highly engaged community.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="metric-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex flex-col md:flex-row justify-around items-center text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flow-step mb-4 md:mb-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="p-4 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-lg font-bold" style="color:#003f5c;"&gt;1. Analyze Full Funnel&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-sm"&gt;Map leads to signed NDAs and final sales to calculate precise conversion rates.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flow-arrow hidden md:block"&gt;→&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flow-step mb-4 md:mb-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                         </span>&lt;div class="p-4 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-lg font-bold" style="color:#7a5195;"&gt;2. Prioritize Power Buyers&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-sm"&gt;Focus sales outreach on the most engaged individuals identified in HubSpot.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                     </span>&lt;div class="flow-arrow hidden md:block"&gt;→&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flow-step"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                         </span>&lt;div class="p-4 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-lg font-bold" style="color:#ff764a;"&gt;3. Cross-Promote Channels&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-sm"&gt;Encourage newsletter subscribers and website visitors to follow our new Instagram account.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/section&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const tooltipTitleCallback = (tooltipItems) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const item = tooltipItems[0];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let label = item.chart.data.labels[item.dataIndex];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (Array.isArray(label)) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return label.join(' ');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return label;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const wrapLabel = (label, maxLength = 16) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (label.length &lt;= maxLength) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return label;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const words = label.split(' ');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const lines = [];</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let currentLine = '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>for (const word of words) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if ((currentLine + word).length &gt; maxLength) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>lines.push(currentLine.trim());</p>
+<p class="p1"><span class="Apple-converted-space">                </span>currentLine = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentLine += word + ' ';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>lines.push(currentLine.trim());</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return lines;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const sharedChartOptions = {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>responsive: true,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>maintainAspectRatio: false,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>plugins: {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>legend: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>position: 'bottom',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>labels: {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>font: {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>family: 'Inter',</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>tooltip: {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>callbacks: {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>title: tooltipTitleCallback</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const chartColors = ['#003f5c', '#7a5195', '#ef5675', '#ffa600', '#374c80', '#bc5090', '#ff764a'];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>new Chart(document.getElementById('listingStatusChart'), {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>type: 'doughnut',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>data: {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>labels: ['Active for Sale', 'Sold'],</p>
+<p class="p1"><span class="Apple-converted-space">            </span>datasets: [{</p>
+<p class="p1"><span class="Apple-converted-space">                </span>label: 'Business Listings',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>data: [91, 22],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>backgroundColor: ['#003f5c', '#ffa600'],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>borderColor: '#ffffff',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>borderWidth: 2</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}]</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>options: sharedChartOptions</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>new Chart(document.getElementById('businessCategoriesChart'), {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>type: 'bar',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>data: {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>labels: ['Small &amp; Medium Enterprises', 'Food &amp; Beverage', 'Tourism', 'Real Estate', 'Fashion'].map(l =&gt; wrapLabel(l)),</p>
+<p class="p1"><span class="Apple-converted-space">            </span>datasets: [{</p>
+<p class="p1"><span class="Apple-converted-space">                </span>label: 'Number of Listings',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>data: [67, 32, 8, 4, 2],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>backgroundColor: chartColors,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>borderColor: chartColors.map(c =&gt; c + 'B3'),</p>
+<p class="p1"><span class="Apple-converted-space">                </span>borderWidth: 1</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}]</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>options: { ...sharedChartOptions, scales: { y: { beginAtZero: true } } }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>new Chart(document.getElementById('trafficSourcesChart'), {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>type: 'bar',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>data: {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>labels: ['Direct', 'Organic Search', 'Paid Search', 'Organic Social', 'Email', 'Referral', 'Paid Social'],</p>
+<p class="p1"><span class="Apple-converted-space">            </span>datasets: [{</p>
+<p class="p1"><span class="Apple-converted-space">                </span>label: 'Sessions',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>data: [7600, 4600, 2800, 2700, 720, 173, 156],</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>backgroundColor: chartColors,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}]</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>options: { ...sharedChartOptions, indexAxis: 'y', scales: { x: { beginAtZero: true } } }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>new Chart(document.getElementById('geoDistributionChart'), {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>type: 'bar',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>data: {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>labels: ['Croatia', 'United States', 'Pakistan', 'Germany', 'Ireland', 'Bosnia &amp; Herzegovina', 'Slovenia'].map(l =&gt; wrapLabel(l)),</p>
+<p class="p1"><span class="Apple-converted-space">            </span>datasets: [{</p>
+<p class="p1"><span class="Apple-converted-space">                </span>label: 'Users',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>data: [6900, 1400, 204, 158, 145, 136, 88],</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>backgroundColor: chartColors,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}]</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>options: { ...sharedChartOptions, scales: { y: { beginAtZero: true } } }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>new Chart(document.getElementById('devicePerformanceChart'), {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>type: 'doughnut',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>data: {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>labels: ['Mobile phones', 'Computers'],</p>
+<p class="p1"><span class="Apple-converted-space">            </span>datasets: [{</p>
+<p class="p1"><span class="Apple-converted-space">                </span>label: 'Clicks by Device',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>data: [73.4, 26.6],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>backgroundColor: ['#003f5c', '#ffa600'],</p>
+<p class="p1"><span class="Apple-converted-space">                 </span>borderColor: '#ffffff',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>borderWidth: 2</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}]</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>options: { ...sharedChartOptions, plugins: { ...sharedChartOptions.plugins, legend: { position: 'right' } } }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>new Chart(document.getElementById('audienceDemographicsChart'), {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>type: 'bar',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>data: {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>labels: ['18-24', '25-34', '35-44', '45-54', '55-64', '65+'],</p>
+<p class="p1"><span class="Apple-converted-space">            </span>datasets: [{</p>
+<p class="p1"><span class="Apple-converted-space">                </span>label: 'Male Impressions (%)',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>data: [8, 28, 32, 22, 8, 2],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>backgroundColor: chartColors,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}]</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>options: { ...sharedChartOptions, scales: { y: { beginAtZero: true, ticks: { callback: value =&gt; value + '%' } } } }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
